@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Placement Eligibility API", "version": "1.0.0"},
+  "servers": [{"url": "https://REPLACE-WITH-YOUR-HOSTED-URL"}],
+  "paths": {"/check-eligibility": {"post": {
+    "operationId": "checkEligibility",
+    "summary": "Check whether a student is eligible for a company's drive",
+    "requestBody": {"required": true, "content": {"application/json": {"schema": {
+      "type": "object",
+      "required": ["company", "cgpa", "branch", "batch"],
+      "properties": {
+        "company": {"type": "string", "enum": ["company_a", "company_b", "company_c"]},
+        "cgpa": {"type": "number", "description": "CGPA out of 10"},
+        "branch": {"type": "string", "description": "CSE, IT, ECE, EEE or IOT"},
+        "batch": {"type": "integer", "description": "Graduation year"}
+      }}}}},
+    "responses": {
+      "200": {"description": "Eligibility result", "content": {"application/json": {"schema": {
+        "type": "object",
+        "properties": {"eligible": {"type": "boolean"}, "reasons": {"type": "array", "items": {"type": "string"}}}
+      }}}},
+      "400": {"description": "Invalid input"}
+    }
+  }}}
+}
