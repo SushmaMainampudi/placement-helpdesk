@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {"title": "Placement Eligibility API", "version": "1.0.0"},
-  "servers": [{"url": "https://REPLACE-WITH-YOUR-HOSTED-URL"}],
+  "servers": [{"url": "https://placement-helpdesk.onrender.com"}],
   "paths": {"/check-eligibility": {"post": {
     "operationId": "checkEligibility",
     "summary": "Check whether a student is eligible for a company's drive",
