@@ -3,7 +3,7 @@
   "info": {"title": "Placement Eligibility API", "version": "1.0.0"},
   "servers": [{"url": "https://placement-helpdesk.onrender.com"}],
   "paths": {"/check-eligibility": {"post": {
-    "operationId": "checkEligibility",
+    "operationId": "checkEligibility", "description": "Check if a student is eligible for a company using CGPA, branch and batch.",
     "summary": "Check whether a student is eligible for a company's drive",
     "requestBody": {"required": true, "content": {"application/json": {"schema": {
       "type": "object",
